@@ -92,7 +92,7 @@
 - **Release `paused` (judge-timeout) và `promoted`:**
   - `PAUSED` (`--judge-timeout 0.3`): `release_id = rel-fccf2e3ab4` (`judge_coverage = 0.8 < 0.9`, production giữ nguyên `v1`), log tại `submission/evidence/cp4_release_paused.txt`, evidence: `submission/reports/rel-fccf2e3ab4-{baseline,candidate,gate}.json`.
   - `PROMOTED`: `release_id = rel-f9f4d1c5f5` (`decision = PASS`, `production` chuyển sang `v2`), log tại `submission/evidence/cp4_release_promoted.txt`, evidence: `submission/reports/rel-f9f4d1c5f5-{baseline,candidate,gate}.json`.
-- **Link PR có check `eval-gate` xanh:** `[CẦN TẠO PR & BỔ SUNG LINK/ẢNH CHECK XANH: submission/evidence/cp4_pr_green.png]` (đã kiểm chứng local `python src/run.py ci --candidate release/bundles/v2.yaml` trả về `PASS`, exit code `0`, log tại `submission/evidence/cp4_ci_v2.txt`).
+- **Link PR có check `eval-gate` xanh:** https://github.com/Quangvu256/K5-Track2-DAY26-VuTrongQuang-2A202603535-LMOps-AgentOps-Release-Observability/pull/2 (check `gate` **PASS / xanh**: https://github.com/Quangvu256/K5-Track2-DAY26-VuTrongQuang-2A202603535-LMOps-AgentOps-Release-Observability/actions/runs/49000958843/job/150717376194; trước đó PR #1 https://github.com/Quangvu256/K5-Track2-DAY26-VuTrongQuang-2A202603535-LMOps-AgentOps-Release-Observability/pull/1 đã merge `v2.yaml` lên `main`; đồng thời đã kiểm chứng local `python src/run.py ci --candidate release/bundles/v2.yaml` trả về `PASS`, exit code `0`, log tại `submission/evidence/cp4_ci_v2.txt`). `[CẦN BỔ SUNG ẢNH CHỤP PR XANH: submission/evidence/cp4_pr_green.png]`
 - **So sánh trace v1 và v2 trên cùng một ticket:**
   - Ticket `T001` ("Tôi chờ đơn LX730226 (bình hoa thủy tinh) đã quá hạn 2 ngày..."):
     - `v1` (`trace_id = 3c8c45a43e0f4fe0d7150692f59e1f6c`): `category = giao_tre`, `priority = P2`, `escalate = true` (**sai**, `field_accuracy = 0.67`).
@@ -138,7 +138,7 @@
   - Thêm contract test kiểm tra schema của `tools` trong bundle khớp với backend tool specification (`BACKEND_TOOL["required_param"] == "order_id"`) trước khi cho chạy `override`.
   - Bổ sung quy tắc chặn cứng (non-overridable gate) nếu `tool_error_rate > 0.5` hoặc `json_valid_rate < 0.8`, tránh đưa một bản gãy toàn bộ tool lên production ngay cả khi Sales gây áp lực.
   - Áp dụng canary rollout (`StickyRouter`) 5% traffic thay vì đẩy 100% production khi phải override khẩn cấp.
-- **Link PR có check `eval-gate` đỏ:** `[CẦN TẠO PR & BỔ SUNG LINK/ẢNH CHECK ĐỎ: submission/evidence/cp5_pr_red.png]` (đã kiểm chứng local `python src/run.py ci --candidate release/bundles/v3-hotfix.yaml` trả về `FAIL`, exit code `1`).
+- **Link PR có check `eval-gate` đỏ:** https://github.com/Quangvu256/K5-Track2-DAY26-VuTrongQuang-2A202603535-LMOps-AgentOps-Release-Observability/pull/3 (check `gate` **FAIL / đỏ**: https://github.com/Quangvu256/K5-Track2-DAY26-VuTrongQuang-2A202603535-LMOps-AgentOps-Release-Observability/actions/runs/49000966167/job/150717392646 — chưa merge; kiểm chứng local `python src/run.py ci --candidate release/bundles/v3-hotfix.yaml` trả về `FAIL`, exit code `1`). `[CẦN BỔ SUNG ẢNH CHỤP PR ĐỎ: submission/evidence/cp5_pr_red.png]`
 
 ## 7. Bonus (B1 & B2)
 
