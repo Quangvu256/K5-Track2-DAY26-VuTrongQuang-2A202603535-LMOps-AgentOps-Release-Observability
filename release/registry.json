@@ -9,10 +9,28 @@
       "commit_message": "v1 baseline production",
       "created_at": "2026-12-12T16:50:11+00:00",
       "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:04dc7b9ef7a9a218",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "Bo sung luat escalate (field yeu nhat 60% o v1), luat priority P1-P3 va vi du JSON",
+      "created_at": "2026-12-12T16:51:53+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:0355aa785ab1a61b",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Đồng bộ naming camelCase theo Order API v2",
+      "created_at": "2026-12-12T16:52:25+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
@@ -21,6 +39,27 @@
       "to": 1,
       "at": "2026-12-12T16:50:12+00:00",
       "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T16:52:02+00:00",
+      "reason": "gate PASS (rel-f9f4d1c5f5)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T16:52:49+00:00",
+      "reason": "override emergency-promotion-v1: Sales yeu cau phat hanh khan cap hotfix dong bo Order API v2 trong dem (INC-2026-001)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T16:53:00+00:00",
+      "reason": "rollback: Production regression sau override: tool_error_rate 100%, p95 latency tang 1.92x, priority_acc giam 25pp do doi order_id thanh orderId (INC-2026-001)"
     }
   ]
 }
